@@ -141,11 +141,3 @@ The prompt explicitly tells the model what STR format is and how to interpret sp
 4. **Single-language focus**: Tested primarily on English receipts from SROIE. Arabic/RTL support would require additional handling.
 
 5. **API dependency**: Requires OpenAI API access. Could be extended to support local models via Ollama.
-
-## Discussion Points
-
-- **What works well**: The STR approach preserves enough spatial context for the LLM to reliably identify company names (top of receipt), addresses (below company), dates, and totals. The pipeline is simple and easy to debug via the viewer.
-
-- **Main failure modes**: (1) OCR errors on low-quality images, (2) unusual receipt layouts where the total isn't labeled clearly, (3) date format variations.
-
-- **Scaling for production**: Add caching for OCR results, batch processing, async API calls, and consider fine-tuning a smaller model on STR+receipt data to reduce API costs.
